@@ -1,0 +1,77 @@
+/* Main container - covers full screen with milky way background */
+.starry-intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-image: url('/src/assets/milkyway.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  z-index: 9999;
+  animation: fadeIn 2s ease-in;
+}
+
+/* Dark overlay on top of background image */
+.starry-intro::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Canvas for sparkle animation */
+.starry-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* allows clicks to pass through */
+  z-index: 2;
+  animation: fadeIn 1.5s ease-in;
+}
+
+/* Container for content (Hello component) */
+.intro-content {
+  position: relative;
+  z-index: 3; /* on top of canvas and background */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  padding: 1rem;
+  animation: slideUp 1s ease-out;
+}
+
+/* Slide up animation for content */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

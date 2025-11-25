@@ -1,0 +1,204 @@
+@font-face {
+  font-family: 'MyCustomFont';
+  src: url('assets/fonts/SwankyandMooMoo-Regular.ttf') format('ttf');
+}
+
+/* Hello text - starts hidden and scaled up */
+.hello-text {
+  opacity: 0;
+  transform: scale(0.5);
+  font-size: clamp(1rem, 5vw, 3rem); /* responsive font size */
+  color: white;
+  font-family: 'MyCustomFont', cursive;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: opacity 9s ease, transform 9s ease;
+  text-align: center;
+  padding: 0 1rem; /* prevent text touching edges */
+}
+
+/* Visible state - fades in and scales up to big size */
+.show {
+  opacity: 0.65;
+  transform: scale(5);
+}
+
+/* Mobile optimization - smaller scale on small screens */
+@media (max-width: 768px) {
+  .hello-text {
+    font-size: clamp(0.8rem, 4vw, 2rem);
+  }
+  
+  .show {
+    transform: scale(5); /* smaller scale for mobile */
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .show {
+    transform: scale(4.2); /* 40% bigger: 3 * 1.4 = 4.2 */
+  }
+}
+
+/* Fade out animation - applied after transition */
+.fade-out {
+  animation: fadeOut 3s ease-out forwards;
+}
+
+/* Fade out keyframes */
+@keyframes fadeOut {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Container for "What is your name?" sentence */
+.sentence-container {
+  display: flex;
+  gap: 12px; /* space between words */
+  justify-content: center;
+  align-items: center;
+  position: absolute; /* position absolutely to center on screen */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  font-family: 'MyCustomFont', cursive;
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: white;
+  text-align: center;
+  flex-wrap: wrap; /* wrap on small screens */
+  padding: 0 1rem;
+}
+
+/* Individual word - starts hidden way above screen */
+.falling-word {
+  opacity: 0;
+  position: relative;
+  top: -100vh; /* positioned completely off-screen at top */
+  transition: top 3.6s ease, opacity 3.6s ease; /* 3x slower: 1.2s * 3 = 3.6s */
+}
+
+/* Word drops into place */
+.falling-word.drop {
+  opacity: 0.65;
+  top: 0; /* falls to normal position */
+}
+
+/* Words fall down off screen after 2 seconds */
+.falling-word.fall-down {
+  top: 100vh; /* falls down off screen */
+  opacity: 0;
+  transition: top 3.6s ease, opacity 3.6s ease; /* same speed as falling in */
+}
+
+/* Text input box container - appears when sentence falls */
+.name-box-container {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 1.5s ease; /* same speed for appearing and hiding */
+  z-index: 10;
+}
+
+.name-box-container.show-box {
+  opacity: 1;
+}
+
+.name-box-container.hide-box {
+  opacity: 0;
+}
+
+/* Text input styling */
+.name-input {
+  padding: 15px 25px;
+  font-size: 1.5rem;
+  font-family: 'MyCustomFont', cursive;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  text-align: center;
+  outline: none;
+  backdrop-filter: blur(10px);
+  min-width: 300px;
+  transition: all 0.3s ease;
+}
+
+.name-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.name-input:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Second sentence - same style but separate positioning */
+.second-sentence {
+  z-index: 5; /* above first sentence */
+}
+
+/* Fade word - just fades in without falling */
+.fade-word {
+  opacity: 0;
+  position: relative;
+  transition: opacity 1.5s ease;
+}
+
+.fade-word.drop {
+  opacity: 0.65;
+}
+
+/* Mobile optimization for sentence - rotate container on diagonal */
+@media (max-width: 768px) {
+  .sentence-container {
+    font-size: 2.76rem; /* 20% bigger: 2.3 * 1.2 = 2.76rem */
+    transform: translate(-50%, -50%) rotate(35deg); /* rotate entire sentence diagonally */
+  }
+}
+
+@media (max-width: 480px) {
+  .sentence-container {
+    font-size: 2.16rem; /* 20% bigger: 1.8 * 1.2 = 2.16rem */
+  }
+}
+
+.name-box-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.name-input {
+  width: 250px;
+  height: 55px;
+  padding: 0 16px;
+  font-size: 2rem;
+  font-family: 'MyCustomFont', cursive;
+  color: #ffffff;
+  opacity: 0.75;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+
+  outline: none;
+  transition: border 0.25s ease, background 0.25s ease;
+}
+
+.name-input:focus {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.15);
+}
