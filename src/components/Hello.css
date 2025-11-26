@@ -70,6 +70,7 @@
   font-family: 'MyCustomFont', cursive;
   font-size: 3.5rem;
   font-weight: 600;
+  opacity: 0.65;
   color: white;
   text-align: center;
   flex-wrap: wrap; /* wrap on small screens */
